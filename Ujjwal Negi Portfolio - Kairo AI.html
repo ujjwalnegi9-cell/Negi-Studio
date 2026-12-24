@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujjwal Negi — Phone-First AI &amp; Digital Specialist | Haridwar</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            slateDeep: '#0c1324',
+            cardDark: '#111a2e',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Custom Cyber-Minimal Dark Slate / Cyan Theme & Kairo AI Animations
+       ========================================================================== */
+    :root {
+      --bg-primary: #060913;
+      --bg-secondary: #0c1324;
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #6366f1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-mesh {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 84% 16%, rgba(99, 102, 241, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 82%, rgba(16, 185, 129, 0.08), transparent 45%);
+    }
+
+    .gradient-cta {
+      background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 52%, #818cf8 100%);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gradient-cta:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -8px rgba(34, 211, 238, 0.42);
+    }
+
+    .gradient-cta:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    .service-card {
+      background: linear-gradient(180deg, rgba(17, 26, 46, 0.94) 0%, rgba(10, 16, 31, 0.98) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 18px 34px -14px rgba(34, 211, 238, 0.22);
+    }
+
+    /* Kairo AI Avatar Idle Floating & Blinking Eyes */
+    @keyframes kairoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes kairoBlink {
+      0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); }
+      46%, 96% { transform: scaleY(0.12); }
+    }
+
+    @keyframes kairoWave {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.25); }
+    }
+
+    @keyframes kairoPulseRing {
+      0% { opacity: 0.7; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.28); }
+    }
+
+    .kairo-float {
+      animation: kairoFloat 3.4s ease-in-out infinite;
+    }
+
+    .kairo-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: kairoBlink 4.6s ease-in-out infinite;
+    }
+
+    .kairo-mouth-bar {
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    .kairo-thinking .kairo-mouth-bar {
+      animation: kairoWave 0.65s ease-in-out infinite;
+    }
+
+    .kairo-thinking .kairo-mouth-bar:nth-child(2) { animation-delay: 0.12s; }
+    .kairo-thinking .kairo-mouth-bar:nth-child(3) { animation-delay: 0.24s; }
+    .kairo-thinking .kairo-mouth-bar:nth-child(4) { animation-delay: 0.36s; }
+
+    .kairo-pulse-ring {
+      animation: kairoPulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-animate {
+      animation: fadeSlideUp 0.2s ease-out forwards;
+    }
+
+    /* Z-Index Hygiene: Overlays only block clicks when visible */
+    .hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080d1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Ensure all interactive buttons feel snappy on mobile */
+    button, a {
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="hero-mesh min-h-screen antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toastBanner" class="hidden fixed top-20 right-4 z-[90] max-w-xs sm:max-w-sm px-4 py-3 rounded-2xl bg-slateDeep/95 backdrop-blur-md border border-cyan-400/40 text-xs sm:text-sm text-white shadow-2xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- ======================================================================
+       Sticky Navigation Bar (Desktop + Mobile Hamburger)
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian/85 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl gradient-cta flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-md">
+          UN
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-white text-sm sm:text-base tracking-tight">Ujjwal Negi</div>
+          <div class="hidden sm:block text-[10px] text-cyan-300 font-medium">Haridwar, Uttarakhand</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#services" class="hover:text-cyan-300 transition py-1">Services</a>
+        <a href="#rates" class="hover:text-cyan-300 transition py-1">Rates</a>
+        <a href="#about" class="hover:text-cyan-300 transition py-1">About</a>
+        <a href="#contact" class="hover:text-cyan-300 transition py-1">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button
+          id="navShareBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cardDark hover:bg-slate-800 text-cyan-200 border border-slate-700/80 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+
+        <button
+          id="navOwnerBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cardDark hover:bg-slate-800 text-slate-100 border border-slate-700/80 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="hidden sm:inline">Owner Panel</span>
+          <span class="sm:hidden">Owner</span>
+          <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-400 text-slate-950 leading-none">0</span>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-xl bg-cardDark hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition cursor-pointer"
+        >
+          <svg id="hamburgerIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="closeMenuIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-obsidian/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-cardDark hover:text-cyan-300 transition">Services</a>
+      <a href="#rates" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-cardDark hover:text-cyan-300 transition">Rates</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-cardDark hover:text-cyan-300 transition">About</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-cardDark hover:text-cyan-300 transition">Contact</a>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       Hero Section with Kairo AI Animated Avatar Preview
+       ====================================================================== -->
+  <section id="top" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cardDark/90 border border-slate-700/80 text-xs text-cyan-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Haridwar, Uttarakhand · Phone-First AI Execution</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+        Smart Freelance Work,
+        <span class="block bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
+          Delivered Cleanly From Android
+        </span>
+      </h1>
+
+      <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Hi, I'm <strong class="text-white">Ujjwal Negi</strong>. I partner with <strong class="text-cyan-300">Kairo AI</strong> to deliver practical, reliable digital services at normal starter-to-mid rates (<strong class="text-white">$10–$60</strong>) with a free quick scope check.
+      </p>
+
+      <!-- Hero CTA Buttons + Kairo Animated Face Preview -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <button
+          id="heroChatBtn"
+          type="button"
+          class="inline-flex items-center gap-2.5 pl-2.5 pr-6 py-2.5 rounded-2xl text-sm font-bold text-slate-950 gradient-cta cursor-pointer"
+        >
+          <span id="heroKairoAvatar" class="w-9 h-9 rounded-xl bg-slate-950/90 flex items-center justify-center shrink-0 shadow-inner"></span>
+          <span>Chat with Kairo AI</span>
+        </button>
+
+        <a
+          href="#services"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-cardDark hover:bg-slate-800 text-white border border-slate-700/80 transition"
+        >
+          <span>View Services</span>
+          <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </a>
+      </div>
+
+      <!-- Value Strip -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+        <div class="p-4 rounded-2xl bg-cardDark/80 border border-slate-800">
+          <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider">Free Scope Check</div>
+          <p class="text-xs text-slate-300 mt-1">Ask Kairo first—quick feasibility check is free before you pay.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-cardDark/80 border border-slate-800">
+          <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Fair Rates ($10–$60)</div>
+          <p class="text-xs text-slate-300 mt-1">Normal freelancer pricing based on task size, no inflated quotes.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-cardDark/80 border border-slate-800">
+          <div class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Android-Operable</div>
+          <p class="text-xs text-slate-300 mt-1">Only practical work I can execute and deliver smoothly from my phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Services Section (6 Phone-Friendly Services + Custom Highlight)
+       ====================================================================== -->
+  <section id="services" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-400">Phone-Friendly &amp; Practical</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Services You Can Rely On</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+          Every service below is hand-picked so Ujjwal can deliver quickly and cleanly right from Android with Kairo AI.
+        </p>
+      </div>
+
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated via JavaScript -->
+      </div>
+
+      <!-- Custom & Any-Work Requests Highlight Card -->
+      <div class="mt-6 p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-cyan-500/10 via-cardDark to-indigo-500/10 border border-cyan-400/30 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+            Custom &amp; Any-Work Requests
+          </span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Need something custom? Ask Kairo first!</h3>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+            These 6 services are just starting points. If you have any other phone-friendly task, send it to <strong class="text-cyan-300">Kairo AI</strong>. Quick scope checks &amp; feasibility advice are <strong class="text-emerald-300">FREE</strong>; full execution &amp; deliverables are paid fairly based on effort.
+          </p>
+        </div>
+        <button
+          id="customRequestBtn"
+          type="button"
+          class="px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold text-slate-950 gradient-cta shrink-0 cursor-pointer"
+        >
+          Book Custom Check via Kairo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Transparent Rates Section
+       ====================================================================== -->
+  <section id="rates" class="py-14 sm:py-18 px-4 sm:px-6 border-t border-slate-800/70 bg-slateDeep/45">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-400">No Hidden Fees</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Simple Starter-to-Mid Rates</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-3xl bg-cardDark border border-slate-800 flex flex-col">
+          <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider">Quick Task</div>
+          <div class="text-3xl font-extrabold text-white mt-2">$10–$20</div>
+          <p class="text-xs text-slate-400 mt-1">Fast turnaround (same day / 24h)</p>
+          <ul class="mt-4 space-y-2 text-xs text-slate-300 flex-1">
+            <li>• Research &amp; concise summaries</li>
+            <li>• Data cleaning / small CSV prep</li>
+            <li>• Visual prompts &amp; thumbnail ideas</li>
+          </ul>
+          <button type="button" data-quick-book="Quick Task ($10–$20)" class="quick-book-btn mt-5 w-full py-2.5 rounded-xl text-xs font-semibold bg-slateDeep hover:bg-slate-800 text-cyan-300 border border-slate-700 transition cursor-pointer">
+            Book Quick Task
+          </button>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-cardDark border border-cyan-400/50 shadow-lg flex flex-col relative">
+          <span class="absolute -top-3 right-5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-400 text-slate-950">POPULAR</span>
+          <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Standard Delivery</div>
+          <div class="text-3xl font-extrabold text-white mt-2">$20–$40</div>
+          <p class="text-xs text-slate-400 mt-1">Balanced depth &amp; revisions (1–2 days)</p>
+          <ul class="mt-4 space-y-2 text-xs text-slate-300 flex-1">
+            <li>• Scripts, proposals, emails &amp; copy</li>
+            <li>• HTML/CSS/JS fixes &amp; mini tools</li>
+            <li>• Larger spreadsheet/text formatting</li>
+          </ul>
+          <button type="button" data-quick-book="Standard Delivery ($20–$40)" class="quick-book-btn mt-5 w-full py-2.5 rounded-xl text-xs font-bold text-slate-950 gradient-cta cursor-pointer">
+            Book Standard Task
+          </button>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-cardDark border border-slate-800 flex flex-col">
+          <div class="text-xs font-bold text-indigo-300 uppercase tracking-wider">Complete Flow</div>
+          <div class="text-3xl font-extrabold text-white mt-2">$40–$60</div>
+          <p class="text-xs text-slate-400 mt-1">End-to-end logic &amp; polish (2–3 days)</p>
+          <ul class="mt-4 space-y-2 text-xs text-slate-300 flex-1">
+            <li>• Automation logic &amp; workflow plans</li>
+            <li>• Full single-file web/portfolio drafts</li>
+            <li>• Multi-deliverable content packs</li>
+          </ul>
+          <button type="button" data-quick-book="Complete Flow ($40–$60)" class="quick-book-btn mt-5 w-full py-2.5 rounded-xl text-xs font-semibold bg-slateDeep hover:bg-slate-800 text-indigo-300 border border-slate-700 transition cursor-pointer">
+            Book Complete Flow
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       About Section
+       ====================================================================== -->
+  <section id="about" class="py-14 sm:py-18 px-4 sm:px-6 border-t border-slate-800/70">
+    <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-cardDark border border-slate-800 flex flex-col md:flex-row items-center gap-6">
+      <div class="w-20 h-20 rounded-2xl gradient-cta flex items-center justify-center text-slate-950 font-extrabold text-2xl shrink-0 shadow-lg">
+        UN
+      </div>
+      <div class="text-center md:text-left space-y-2">
+        <div class="text-xs font-bold uppercase tracking-widest text-cyan-400">About Ujjwal Negi</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Honest Scope. Fast Phone-First Execution.</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Based in <strong class="text-white">Haridwar, Uttarakhand</strong>, I focus on practical, AI-assisted work that doesn't require bloated software or fake promises. Whether it's research, clean scripts, CSV formatting, automation blueprints, or HTML/CSS/JS fixes—if I take your task, I deliver it cleanly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Contact / Direct Booking Section
+       ====================================================================== -->
+  <section id="contact" class="py-14 sm:py-20 px-4 sm:px-6 border-t border-slate-800/70 bg-slateDeep/40">
+    <div class="max-w-3xl mx-auto">
+      <div class="p-6 sm:p-8 rounded-3xl bg-cardDark border border-slate-800 shadow-xl">
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-cyan-400">Direct Request</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Request a Meeting With Ujjwal</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Fill the 5 details below—or just chat with <strong class="text-cyan-300">Kairo AI</strong>. Requests go straight to the Owner Panel as <span class="text-amber-300 font-medium">Pending</span>.
+          </p>
+        </div>
+
+        <form id="directMeetingForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reqName" class="block text-xs font-semibold text-slate-300 mb-1.5">1. Your Name *</label>
+              <input id="reqName" type="text" required placeholder="e.g., Aarav Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-slateDeep border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label for="reqContact" class="block text-xs font-semibold text-slate-300 mb-1.5">2. Email or WhatsApp *</label>
+              <input id="reqContact" type="text" required placeholder="e.g., aarav@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slateDeep border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reqService" class="block text-xs font-semibold text-slate-300 mb-1.5">3. Service Needed *</label>
+              <select id="reqService" required class="w-full px-3.5 py-2.5 rounded-xl bg-slateDeep border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="Research, Summaries & Notes ($10–$25)">Research, Summaries &amp; Notes ($10–$25)</option>
+                <option value="Content, Script & Copy Writing ($15–$40)">Content, Script &amp; Copy Writing ($15–$40)</option>
+                <option value="Data Cleaning, Formatting & CSV/Sheets ($10–$30)">Data Cleaning, Formatting &amp; CSV/Sheets ($10–$30)</option>
+                <option value="Coding Help, HTML/CSS/JS & Fixes ($15–$50)">Coding Help, HTML/CSS/JS &amp; Fixes ($15–$50)</option>
+                <option value="Automation Logic & Workflow Plans ($20–$60)">Automation Logic &amp; Workflow Plans ($20–$60)</option>
+                <option value="Visual Prompts, Thumbnails & Concepts ($10–$25)">Visual Prompts, Thumbnails &amp; Concepts ($10–$25)</option>
+                <option value="Custom Request / Free Scope Check">Custom Request / Free Scope Check</option>
+              </select>
+            </div>
+            <div>
+              <label for="reqTimeBudget" class="block text-xs font-semibold text-slate-300 mb-1.5">5. Preferred Time / Budget *</label>
+              <input id="reqTimeBudget" type="text" required placeholder="e.g., 6 PM IST · $25" class="w-full px-3.5 py-2.5 rounded-xl bg-slateDeep border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="reqDetails" class="block text-xs font-semibold text-slate-300 mb-1.5">4. Project Details *</label>
+            <textarea id="reqDetails" rows="3" required placeholder="Briefly explain what you want done..." class="w-full px-3.5 py-2.5 rounded-xl bg-slateDeep border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <span id="formFeedback" class="text-xs text-slate-400">Ready to send your request.</span>
+            <button type="submit" class="px-6 py-3 rounded-xl text-sm font-bold text-slate-950 gradient-cta shrink-0 cursor-pointer">
+              Submit Request
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="py-8 px-4 sm:px-6 border-t border-slate-800/80 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-semibold text-slate-200">© <span id="yearSpan"></span> Ujjwal Negi · Haridwar, Uttarakhand</p>
+        <p class="text-slate-500 mt-0.5">Powered by Kairo AI · Phone-First Freelance Portfolio</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#services" class="hover:text-cyan-300 transition">Services</a>
+        <a href="#rates" class="hover:text-cyan-300 transition">Rates</a>
+        <a href="#about" class="hover:text-cyan-300 transition">About</a>
+        <a href="#contact" class="hover:text-cyan-300 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Floating Kairo AI Launcher Button (with Animated SVG Face)
+       ====================================================================== -->
+  <button
+    id="kairoLauncherBtn"
+    type="button"
+    aria-label="Open Kairo AI Chat"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full bg-obsidian border border-cyan-400/50 shadow-[0_10px_30px_rgba(34,211,238,0.28)] hover:border-cyan-300 transition cursor-pointer"
+  >
+    <span class="relative flex items-center justify-center w-11 h-11 rounded-full bg-slateDeep border border-cyan-400/40 shrink-0">
+      <span class="absolute inset-0 rounded-full border border-cyan-400/60 kairo-pulse-ring pointer-events-none"></span>
+      <span id="launcherKairoAvatar" class="w-9 h-9 flex items-center justify-center"></span>
+    </span>
+    <span class="text-left leading-tight">
+      <span class="block text-xs font-extrabold text-white group-hover:text-cyan-300 transition">Kairo AI</span>
+      <span class="block text-[10px] text-emerald-400 font-medium">Online · Ask me</span>
+    </span>
+  </button>
+
+  <!-- ======================================================================
+       Kairo AI Chat Drawer
+       ====================================================================== -->
+  <div id="chatDrawer" class="hidden fixed bottom-20 right-3 sm:right-5 z-50 w-[calc(100vw-1.5rem)] sm:w-[400px] h-[540px] max-h-[80vh] rounded-3xl bg-cardDark border border-slate-700/90 shadow-2xl flex flex-col overflow-hidden">
+    <!-- Chat Header -->
+    <div class="px-4 py-3 bg-obsidian border-b border-slate-800 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div id="headerKairoAvatar" class="w-10 h-10 rounded-2xl bg-slateDeep border border-cyan-400/40 flex items-center justify-center shrink-0"></div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h3 class="text-sm font-bold text-white">Kairo AI</h3>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+          <p class="text-[11px] text-cyan-300">English · Hindi · Hinglish</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <button id="clearChatBtn" type="button" title="Clear Chat" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+          Clear
+        </button>
+        <button id="closeChatBtn" type="button" aria-label="Close Kairo AI" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Reply Chips -->
+    <div id="quickChipsRow" class="px-3 py-2 bg-slateDeep/90 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+      <button type="button" data-chip="Services & rates ($10-$60) batao" class="chip-btn px-2.5 py-1 rounded-full bg-cardDark hover:bg-slate-800 text-cyan-300 border border-slate-700 whitespace-nowrap transition cursor-pointer">Rates &amp; Services</button>
+      <button type="button" data-chip="Mujhe meeting book karni hai" class="chip-btn px-2.5 py-1 rounded-full bg-cardDark hover:bg-slate-800 text-emerald-300 border border-slate-700 whitespace-nowrap transition cursor-pointer">Book Meeting</button>
+      <button type="button" data-chip="Is quick scope check free?" class="chip-btn px-2.5 py-1 rounded-full bg-cardDark hover:bg-slate-800 text-indigo-300 border border-slate-700 whitespace-nowrap transition cursor-pointer">Free Scope Check</button>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="chatMessages" class="flex-1 p-3.5 space-y-3 overflow-y-auto text-xs sm:text-sm"></div>
+
+    <!-- Input Bar -->
+    <form id="chatForm" class="p-3 bg-obsidian border-t border-slate-800 flex items-center gap-2">
+      <input
+        id="chatInput"
+        type="text"
+        autocomplete="off"
+        placeholder="Ask Kairo or type your reply..."
+        class="flex-1 px-3.5 py-2.5 rounded-xl bg-slateDeep border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-cyan-400"
+      />
+      <button id="chatSendBtn" type="submit" aria-label="Send message" class="p-2.5 rounded-xl gradient-cta text-slate-950 font-bold shrink-0 cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- ======================================================================
+       Share Modal (Safe Sharing Guide)
+       ====================================================================== -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
+    <div class="w-full max-w-md rounded-3xl bg-cardDark border border-slate-700 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-obsidian border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-bold text-white">Share Portfolio Safely</h3>
+        <button id="closeShareBtn" type="button" aria-label="Close Share Modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-300">
+        <p>Send your public portfolio link on Upwork, WhatsApp, or LinkedIn. <strong class="text-cyan-300">Never</strong> share your Owner Panel passcode with clients.</p>
+        <div class="p-2.5 rounded-2xl bg-slateDeep border border-slate-700 flex items-center gap-2">
+          <input id="shareLinkField" type="text" readonly class="flex-1 bg-transparent font-mono text-xs text-cyan-200 px-1 focus:outline-none" />
+          <button id="copyShareBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-950 gradient-cta shrink-0 cursor-pointer">
+            Copy Link
+          </button>
+        </div>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-400">
+          <li>Visitors can browse services, chat with Kairo AI, and submit meeting requests.</li>
+          <li>Owner Panel stays locked with no passcode hint shown on screen.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Passcode-Protected Owner Panel Modal (Passcode: bro, NO hint shown)
+       ====================================================================== -->
+  <div id="ownerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-3 sm:p-4 flex items-center justify-center overflow-y-auto">
+    <div class="w-full max-w-4xl rounded-3xl bg-cardDark border border-slate-700 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-obsidian border-b border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-white">Owner Panel — Ujjwal Negi</h3>
+          <p class="text-[11px] text-slate-400">Meetings persisted locally in browser storage</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lockPanelBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            Lock Panel
+          </button>
+          <button id="closeOwnerBtn" type="button" aria-label="Close Owner Panel" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lock Screen (No password hint anywhere!) -->
+      <div id="ownerLockScreen" class="p-8 sm:p-12 text-center max-w-sm mx-auto">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 mx-auto mb-4">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h4 class="text-lg font-bold text-white">Owner Access Required</h4>
+        <p class="text-xs text-slate-400 mt-1 mb-5">Enter your passcode to unlock meeting management.</p>
+
+        <form id="passcodeForm" class="space-y-3">
+          <div class="relative">
+            <input
+              id="passcodeInput"
+              type="password"
+              autocomplete="off"
+              placeholder="Enter passcode"
+              class="w-full px-4 py-2.5 pr-12 rounded-xl bg-slateDeep border border-slate-700 text-center text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            />
+            <button id="togglePassVisibilityBtn" type="button" aria-label="Show or hide passcode" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-cyan-300 cursor-pointer">
+              Show
+            </button>
+          </div>
+          <p id="passcodeError" class="hidden text-xs text-rose-400 font-medium">Incorrect passcode. Try again.</p>
+          <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold text-slate-950 gradient-cta cursor-pointer">
+            Unlock
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Dashboard -->
+      <div id="ownerDashboard" class="hidden p-4 sm:p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+        <!-- Tabs -->
+        <div class="flex flex-wrap items-center gap-2 pb-3 border-b border-slate-800">
+          <button id="tabActiveBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold gradient-cta text-slate-950 cursor-pointer">
+            Active Queue (<span id="activeCountSpan">0</span>)
+          </button>
+          <button id="tabTrashBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slateDeep hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">
+            Declined / Trash &amp; History (<span id="trashCountSpan">0</span>)
+          </button>
+          <button id="tabSqlBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slateDeep hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">
+            SQL Console
+          </button>
+        </div>
+
+        <!-- Active Queue Tab -->
+        <div id="panelActiveTab" class="space-y-3">
+          <div id="activeMeetingsList" class="space-y-3"></div>
+        </div>
+
+        <!-- Declined / Trash & History Tab -->
+        <div id="panelTrashTab" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs text-slate-400">Declined meetings move here so your Active Queue stays clean.</p>
+            <button id="emptyTrashBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 cursor-pointer">
+              Empty Trash
+            </button>
+          </div>
+          <div id="trashMeetingsList" class="space-y-3"></div>
+        </div>
+
+        <!-- In-Browser SQL Console Tab -->
+        <div id="panelSqlTab" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-slate-400">
+              Try: <code class="text-cyan-300">SELECT * FROM meetings</code> or <code class="text-cyan-300">SELECT * FROM meetings WHERE status='pending'</code>
+            </div>
+            <button id="runSqlBtn" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-950 gradient-cta cursor-pointer">
+              Run Query
+            </button>
+          </div>
+          <textarea id="sqlInput" rows="3" class="w-full p-3 rounded-xl bg-slateDeep border border-slate-700 font-mono text-xs text-emerald-300 focus:outline-none focus:border-cyan-400">SELECT * FROM meetings;</textarea>
+          <div id="sqlOutput" class="p-3 rounded-xl bg-obsidian border border-slate-800 font-mono text-xs text-slate-200 overflow-x-auto">
+            Click "Run Query" to inspect the meetings table.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Vanilla JavaScript — 100% Reliable Event Wiring Inside DOMContentLoaded
+       ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Constants & Persistent Storage
+      const STORAGE_KEY = 'ujjwal_portfolio_meetings_v1';
+      const OWNER_PASSCODE = 'bro'; // Passcode check (no hint displayed in UI)
+
+      const SERVICES = [
+        {
+          id: 'research',
+          title: 'Research, Summaries & Notes',
+          price: '$10–$25',
+          badge: 'Fast',
+          desc: 'Topic research, competitor notes, clean bullet summaries, and idea validation ready to copy and share.',
+          prompt: 'I need Research, Summaries & Notes ($10–$25). Can we discuss my topic?'
+        },
+        {
+          id: 'content',
+          title: 'Content, Script & Copy Writing',
+          price: '$15–$40',
+          badge: 'Popular',
+          desc: 'YouTube/Reels scripts, Upwork proposals, emails, product descriptions, and social posts crafted cleanly.',
+          prompt: 'I need Content, Script & Copy Writing ($15–$40).'
+        },
+        {
+          id: 'data',
+          title: 'Data Cleaning, Formatting & CSV/Sheets',
+          price: '$10–$30',
+          badge: 'Clean',
+          desc: 'Turn messy text, lists, and raw rows into well-structured tables, CSVs, and formatted sheets.',
+          prompt: 'I need Data Cleaning, Formatting & CSV/Sheets ($10–$30).'
+        },
+        {
+          id: 'coding',
+          title: 'Coding Help, HTML/CSS/JS & Fixes',
+          price: '$15–$50',
+          badge: 'Dev',
+          desc: 'Responsive HTML/CSS/JS fixes, single-file tools, mini scripts, and clear debugging guidance.',
+          prompt: 'I need Coding Help, HTML/CSS/JS & Fixes ($15–$50).'
+        },
+        {
+          id: 'automation',
+          title: 'Automation Logic & Workflow Plans',
+          price: '$20–$60',
+          badge: 'Pro',
+          desc: 'Practical MacroDroid trigger-action blueprints, auto-reply flows, and step-by-step workflow logic.',
+          prompt: 'I need Automation Logic & Workflow Plans ($20–$60).'
+        },
+        {
+          id: 'visual',
+          title: 'Visual Prompts, Thumbnails & Concepts',
+          price: '$10–$25',
+          badge: 'Creative',
+          desc: 'High-clarity AI image prompts, thumbnail layout concepts, and ad copy angles.',
+          prompt: 'I need Visual Prompts, Thumbnails & Concepts ($10–$25).'
+        }
+      ];
+
+      // 2. Reusable Expressive Kairo AI Animated SVG Face
+      function getKairoSvg(sizeClass = 'w-8 h-8', thinking = false) {
+        return `
+          <svg class="${sizeClass} kairo-float ${thinking ? 'kairo-thinking' : ''}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="kairoHeadGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1e293b"/>
+                <stop offset="1" stop-color="#0b1222"/>
+              </linearGradient>
+              <linearGradient id="kairoGlowGrad" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <!-- Top Antenna -->
+            <line x1="32" y1="6" x2="32" y2="13" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="5.5" r="3" fill="#22d3ee"/>
+            <!-- Outer Robot Orb Head -->
+            <rect x="10" y="14" width="44" height="38" rx="16" fill="url(#kairoHeadGrad)" stroke="url(#kairoGlowGrad)" stroke-width="2.5"/>
+            <!-- Side Ear Nodes -->
+            <rect x="5" y="27" width="4" height="12" rx="2" fill="#38bdf8"/>
+            <rect x="55" y="27" width="4" height="12" rx="2" fill="#818cf8"/>
+            <!-- Inner Visor Screen -->
+            <rect x="16" y="22" width="32" height="22" rx="9" fill="#060913" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Expressive Blinking Cyan Eyes -->
+            <rect class="kairo-eye" x="22" y="28" width="6.5" height="6.5" rx="3" fill="#22d3ee"/>
+            <rect class="kairo-eye" x="35.5" y="28" width="6.5" height="6.5" rx="3" fill="#22d3ee"/>
+            <!-- Subtle Eye Shine -->
+            <circle cx="24" cy="30" r="1.2" fill="#e0f2fe"/>
+            <circle cx="37.5" cy="30" r="1.2" fill="#e0f2fe"/>
+            <!-- Voice / Thinking Mouth Wave Bars -->
+            <rect class="kairo-mouth-bar" x="24" y="38.2" width="2.6" height="3.2" rx="1.3" fill="#38bdf8"/>
+            <rect class="kairo-mouth-bar" x="28.5" y="37.6" width="2.6" height="4.4" rx="1.3" fill="#22d3ee"/>
+            <rect class="kairo-mouth-bar" x="33" y="37.6" width="2.6" height="4.4" rx="1.3" fill="#22d3ee"/>
+            <rect class="kairo-mouth-bar" x="37.5" y="38.2" width="2.6" height="3.2" rx="1.3" fill="#818cf8"/>
+          </svg>
+        `;
+      }
+
+      // Inject Kairo SVG into Hero, Launcher, and Chat Header
+      const heroAvatarEl = document.getElementById('heroKairoAvatar');
+      const launcherAvatarEl = document.getElementById('launcherKairoAvatar');
+      const headerAvatarEl = document.getElementById('headerKairoAvatar');
+      if (heroAvatarEl) heroAvatarEl.innerHTML = getKairoSvg('w-7 h-7', false);
+      if (launcherAvatarEl) launcherAvatarEl.innerHTML = getKairoSvg('w-8 h-8', false);
+      if (headerAvatarEl) headerAvatarEl.innerHTML = getKairoSvg('w-8 h-8', false);
+
+      // Footer Year
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      // Safe Share URL
+      document.getElementById('shareLinkField').value = `${window.location.origin}${window.location.pathname}`;
+
+      // 3. Utilities
+      let toastTimer = null;
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        const text = document.getElementById('toastText');
+        if (!banner || !text) return;
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => banner.classList.add('hidden'), 3000);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // 4. Meetings State (localStorage persisted + demo seed if empty)
+      function loadMeetings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (_) {}
+        const seeded = [
+          {
+            id: 'mtg_demo_1',
+            name: 'Rohan Verma',
+            contact: 'rohan.verma@example.com',
+            service: 'Content, Script & Copy Writing ($15–$40)',
+            details: 'Need 3 engaging 60-second YouTube Shorts scripts.',
+            timeBudget: 'Tomorrow 5 PM IST · $25',
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          },
+          {
+            id: 'mtg_demo_2',
+            name: 'Priya Rawat',
+            contact: '+91-9876543210',
+            service: 'Data Cleaning, Formatting & CSV/Sheets ($10–$30)',
+            details: 'Clean and format 400 messy lead rows into CSV.',
+            timeBudget: 'This week · $15',
+            status: 'approved',
+            createdAt: new Date().toISOString()
+          }
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+        return seeded;
+      }
+
+      let meetings = loadMeetings();
+
+      function saveMeetings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(meetings));
+        } catch (_) {}
+        renderOwnerMeetings();
+      }
+
+      function addMeeting(entry) {
+        const record = {
+          id: 'mtg_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          name: entry.name.trim(),
+          contact: entry.contact.trim(),
+          service: entry.service.trim(),
+          details: entry.details.trim(),
+          timeBudget: entry.timeBudget.trim(),
+          status: 'pending',
+          createdAt: new Date().toISOString()
+        };
+        meetings.unshift(record);
+        saveMeetings();
+        return record;
+      }
+
+      // 5. Render Service Cards
+      const servicesGrid = document.getElementById('servicesGrid');
+      if (servicesGrid) {
+        servicesGrid.innerHTML = SERVICES.map((svc) => `
+          <div class="service-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">${escapeHtml(svc.badge)}</span>
+                <span class="text-sm font-extrabold text-white">${escapeHtml(svc.price)}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${escapeHtml(svc.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(svc.desc)}</p>
+            </div>
+            <button
+              type="button"
+              data-service-prompt="${escapeHtml(svc.prompt)}"
+              class="book-service-btn w-full py-2.5 rounded-xl text-xs font-bold text-slate-950 gradient-cta cursor-pointer"
+            >
+              Book via Kairo
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // 6. Mobile Hamburger Menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeMenuIcon = document.getElementById('closeMenuIcon');
+
+      function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeMenuIcon.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        if (isOpen) {
+          closeMobileMenu();
+        } else {
+          mobileMenu.classList.remove('hidden');
+          hamburgerIcon.classList.add('hidden');
+          closeMenuIcon.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // 7. Share Modal Controls
+      const shareModal = document.getElementById('shareModal');
+      document.getElementById('navShareBtn').addEventListener('click', () => {
+        shareModal.classList.remove('hidden');
+      });
+      document.getElementById('closeShareBtn').addEventListener('click', () => {
+        shareModal.classList.add('hidden');
+      });
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) shareModal.classList.add('hidden');
+      });
+      document.getElementById('copyShareBtn').addEventListener('click', () => {
+        const field = document.getElementById('shareLinkField');
+        const btn = document.getElementById('copyShareBtn');
+        field.select();
+        field.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          btn.textContent = 'Copied!';
+          showToast('Portfolio link copied safely!');
+          setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
+        } catch (_) {
+          showToast('Please copy the URL manually.');
+        }
+      });
+
+      // 8. Owner Panel Controls & Tabs
+      const ownerModal = document.getElementById('ownerModal');
+      const ownerLockScreen = document.getElementById('ownerLockScreen');
+      const ownerDashboard = document.getElementById('ownerDashboard');
+      const lockPanelBtn = document.getElementById('lockPanelBtn');
+      const passcodeInput = document.getElementById('passcodeInput');
+      const passcodeError = document.getElementById('passcodeError');
+      const togglePassVisibilityBtn = document.getElementById('togglePassVisibilityBtn');
+
+      let isOwnerUnlocked = false;
+      let activeOwnerTab = 'active';
+
+      function syncOwnerLockUI() {
+        if (isOwnerUnlocked) {
+          ownerLockScreen.classList.add('hidden');
+          ownerDashboard.classList.remove('hidden');
+          lockPanelBtn.classList.remove('hidden');
+          renderOwnerMeetings();
+        } else {
+          ownerLockScreen.classList.remove('hidden');
+          ownerDashboard.classList.add('hidden');
+          lockPanelBtn.classList.add('hidden');
+          passcodeInput.value = '';
+          passcodeError.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('navOwnerBtn').addEventListener('click', () => {
+        ownerModal.classList.remove('hidden');
+        syncOwnerLockUI();
+        if (!isOwnerUnlocked) setTimeout(() => passcodeInput.focus(), 60);
+      });
+
+      document.getElementById('closeOwnerBtn').addEventListener('click', () => {
+        ownerModal.classList.add('hidden');
+      });
+
+      ownerModal.addEventListener('click', (e) => {
+        if (e.target === ownerModal) ownerModal.classList.add('hidden');
+      });
+
+      lockPanelBtn.addEventListener('click', () => {
+        isOwnerUnlocked = false;
+        syncOwnerLockUI();
+        showToast('Owner Panel locked.');
+      });
+
+      togglePassVisibilityBtn.addEventListener('click', () => {
+        const isPwd = passcodeInput.type === 'password';
+        passcodeInput.type = isPwd ? 'text' : 'password';
+        togglePassVisibilityBtn.textContent = isPwd ? 'Hide' : 'Show';
+      });
+
+      document.getElementById('passcodeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (passcodeInput.value === OWNER_PASSCODE) {
+          isOwnerUnlocked = true;
+          passcodeError.classList.add('hidden');
+          syncOwnerLockUI();
+          showToast('Owner Panel unlocked.');
+        } else {
+          passcodeError.classList.remove('hidden');
+          passcodeInput.focus();
+        }
+      });
+
+      function switchOwnerTab(tab) {
+        activeOwnerTab = tab;
+        const tabActiveBtn = document.getElementById('tabActiveBtn');
+        const tabTrashBtn = document.getElementById('tabTrashBtn');
+        const tabSqlBtn = document.getElementById('tabSqlBtn');
+
+        const panelActive = document.getElementById('panelActiveTab');
+        const panelTrash = document.getElementById('panelTrashTab');
+        const panelSql = document.getElementById('panelSqlTab');
+
+        const activeCls = 'px-3.5 py-2 rounded-xl text-xs font-bold gradient-cta text-slate-950 cursor-pointer';
+        const idleCls = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-slateDeep hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer';
+
+        tabActiveBtn.className = tab === 'active' ? activeCls : idleCls;
+        tabTrashBtn.className = tab === 'trash' ? activeCls : idleCls;
+        tabSqlBtn.className = tab === 'sql' ? activeCls : idleCls;
+
+        panelActive.classList.toggle('hidden', tab !== 'active');
+        panelTrash.classList.toggle('hidden', tab !== 'trash');
+        panelSql.classList.toggle('hidden', tab !== 'sql');
+      }
+
+      document.getElementById('tabActiveBtn').addEventListener('click', () => switchOwnerTab('active'));
+      document.getElementById('tabTrashBtn').addEventListener('click', () => switchOwnerTab('trash'));
+      document.getElementById('tabSqlBtn').addEventListener('click', () => switchOwnerTab('sql'));
+
+      function renderOwnerMeetings() {
+        const activeList = document.getElementById('activeMeetingsList');
+        const trashList = document.getElementById('trashMeetingsList');
+        const pendingBadge = document.getElementById('pendingBadge');
+        const activeCountSpan = document.getElementById('activeCountSpan');
+        const trashCountSpan = document.getElementById('trashCountSpan');
+
+        const activeItems = meetings.filter((m) => m.status !== 'declined');
+        const trashItems = meetings.filter((m) => m.status === 'declined');
+        const pendingCount = activeItems.filter((m) => m.status === 'pending').length;
+
+        activeCountSpan.textContent = String(activeItems.length);
+        trashCountSpan.textContent = String(trashItems.length);
+
+        if (pendingCount > 0) {
+          pendingBadge.textContent = String(pendingCount);
+          pendingBadge.classList.remove('hidden');
+        } else {
+          pendingBadge.classList.add('hidden');
+        }
+
+        if (activeItems.length === 0) {
+          activeList.innerHTML = `<div class="p-6 rounded-2xl bg-slateDeep border border-slate-800 text-center text-xs text-slate-400">No active or pending meeting requests right now.</div>`;
+        } else {
+          activeList.innerHTML = activeItems.map((m) => {
+            const isApproved = m.status === 'approved';
+            const statusClass = isApproved
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+              : 'bg-amber-500/15 text-amber-300 border-amber-400/30';
+            return `
+              <div class="p-4 rounded-2xl bg-slateDeep border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1 text-xs">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-white text-sm">${escapeHtml(m.name)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${statusClass}">${escapeHtml(m.status)}</span>
+                  </div>
+                  <p class="text-slate-300"><strong class="text-slate-400">Contact:</strong> ${escapeHtml(m.contact)}</p>
+                  <p class="text-cyan-300"><strong class="text-slate-400">Service:</strong> ${escapeHtml(m.service)}</p>
+                  <p class="text-slate-300"><strong class="text-slate-400">Time/Budget:</strong> ${escapeHtml(m.timeBudget)}</p>
+                  <p class="text-slate-400">${escapeHtml(m.details)}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${!isApproved ? `<button type="button" data-action="approve" data-id="${escapeHtml(m.id)}" class="mtg-action-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 cursor-pointer">Approve</button>` : ''}
+                  <button type="button" data-action="decline" data-id="${escapeHtml(m.id)}" class="mtg-action-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-rose-500/20 text-rose-300 border border-slate-700 cursor-pointer">Decline</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (trashItems.length === 0) {
+          trashList.innerHTML = `<div class="p-6 rounded-2xl bg-slateDeep border border-slate-800 text-center text-xs text-slate-400">Trash &amp; History is empty.</div>`;
+        } else {
+          trashList.innerHTML = trashItems.map((m) => `
+            <div class="p-4 rounded-2xl bg-slateDeep/90 border border-rose-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-white text-sm">${escapeHtml(m.name)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border bg-rose-500/15 text-rose-300 border-rose-400/30">Declined</span>
+                </div>
+                <p class="text-slate-300"><strong class="text-slate-400">Contact:</strong> ${escapeHtml(m.contact)}</p>
+                <p class="text-cyan-300"><strong class="text-slate-400">Service:</strong> ${escapeHtml(m.service)}</p>
+                <p class="text-slate-400">${escapeHtml(m.details)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-action="restore" data-id="${escapeHtml(m.id)}" class="mtg-action-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-slate-700 cursor-pointer">Restore</button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(m.id)}" class="mtg-action-btn px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-500/40 cursor-pointer">Delete Permanently</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Event Delegation for Owner Panel Approve / Decline / Restore / Delete
+      ownerDashboard.addEventListener('click', (e) => {
+        const btn = e.target.closest('.mtg-action-btn');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const item = meetings.find((m) => m.id === id);
+        if (!item) return;
+
+        if (action === 'approve') {
+          item.status = 'approved';
+          saveMeetings();
+          showToast('Meeting approved!');
+        } else if (action === 'decline') {
+          item.status = 'declined';
+          saveMeetings();
+          showToast('Moved to Declined / Trash & History.');
+        } else if (action === 'restore') {
+          item.status = 'pending';
+          saveMeetings();
+          showToast('Restored back to Active Queue.');
+        } else if (action === 'delete') {
+          meetings = meetings.filter((m) => m.id !== id);
+          saveMeetings();
+          showToast('Meeting permanently deleted.');
+        }
+      });
+
+      document.getElementById('emptyTrashBtn').addEventListener('click', () => {
+        meetings = meetings.filter((m) => m.status !== 'declined');
+        saveMeetings();
+        showToast('Trash & History emptied.');
+      });
+
+      // Simulated In-Browser SQL Console
+      document.getElementById('runSqlBtn').addEventListener('click', () => {
+        const q = (document.getElementById('sqlInput').value || '').trim();
+        const out = document.getElementById('sqlOutput');
+        const lower = q.toLowerCase();
+
+        if (!lower.startsWith('select') || !lower.includes('from meetings')) {
+          out.innerHTML = `<span class="text-rose-400">Supported queries: SELECT * FROM meetings [WHERE status='pending'|'approved'|'declined']</span>`;
+          return;
+        }
+
+        let rows = [...meetings];
+        const whereMatch = lower.match(/where\s+status\s*=\s*['"]?(pending|approved|declined)['"]?/);
+        if (whereMatch) {
+          rows = rows.filter((r) => r.status === whereMatch[1]);
+        }
+
+        if (rows.length === 0) {
+          out.innerHTML = `<span class="text-slate-400">0 rows returned.</span>`;
+          return;
+        }
+
+        const header = `<tr class="text-cyan-300 border-b border-slate-700"><th class="text-left p-2">Name</th><th class="text-left p-2">Contact</th><th class="text-left p-2">Service</th><th class="text-left p-2">Status</th></tr>`;
+        const body = rows.map((r) => `
+          <tr class="border-b border-slate-800/80">
+            <td class="p-2 text-white">${escapeHtml(r.name)}</td>
+            <td class="p-2 text-slate-300">${escapeHtml(r.contact)}</td>
+            <td class="p-2 text-slate-300">${escapeHtml(r.service)}</td>
+            <td class="p-2 text-emerald-300">${escapeHtml(r.status)}</td>
+          </tr>
+        `).join('');
+        out.innerHTML = `<table class="w-full text-left border-collapse">${header}${body}</table><p class="mt-2 text-[11px] text-slate-400">${rows.length} row(s) returned.</p>`;
+      });
+
+      // 9. Direct Contact Form
+      document.getElementById('directMeetingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        addMeeting({
+          name: document.getElementById('reqName').value,
+          contact: document.getElementById('reqContact').value,
+          service: document.getElementById('reqService').value,
+          details: document.getElementById('reqDetails').value,
+          timeBudget: document.getElementById('reqTimeBudget').value
+        });
+        e.target.reset();
+        document.getElementById('formFeedback').textContent = '✅ Request submitted! Ujjwal will review it in Owner Panel.';
+        document.getElementById('formFeedback').className = 'text-xs text-emerald-400 font-medium';
+        showToast('Meeting request sent to Owner Panel!');
+      });
+
+      // 10. Kairo AI Chatbot (Multilingual + 5-Field Guided Booking Intake)
+      const chatDrawer = document.getElementById('chatDrawer');
+      const chatMessages = document.getElementById('chatMessages');
+      const chatInput = document.getElementById('chatInput');
+      const chatForm = document.getElementById('chatForm');
+
+      let bookingStep = 0; // 0 = idle, 1..5 = collecting 5 fields
+      let bookingDraft = {};
+
+      function openChat(prefillPrompt) {
+        chatDrawer.classList.remove('hidden');
+        setTimeout(() => chatInput.focus(), 60);
+        if (prefillPrompt) {
+          chatInput.value = prefillPrompt;
+          handleUserMessage(prefillPrompt);
+        }
+      }
+
+      document.getElementById('kairoLauncherBtn').addEventListener('click', () => {
+        chatDrawer.classList.toggle('hidden');
+        if (!chatDrawer.classList.contains('hidden')) setTimeout(() => chatInput.focus(), 60);
+      });
+
+      document.getElementById('heroChatBtn').addEventListener('click', () => openChat());
+      document.getElementById('closeChatBtn').addEventListener('click', () => chatDrawer.classList.add('hidden'));
+      document.getElementById('customRequestBtn').addEventListener('click', () => {
+        openChat('I have a custom phone-friendly task. Can we do a free scope check?');
+      });
+
+      // Book via Kairo buttons on service cards
+      servicesGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.book-service-btn');
+        if (!btn) return;
+        openChat(btn.dataset.servicePrompt);
+      });
+
+      // Quick Task / Standard / Complete buttons in Rates section
+      document.querySelectorAll('.quick-book-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openChat(`I want to book the ${btn.dataset.quickBook} package.`);
+        });
+      });
+
+      // Quick reply chips inside chat
+      document.getElementById('quickChipsRow').addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip-btn');
+        if (!chip) return;
+        handleUserMessage(chip.dataset.chip);
+      });
+
+      function appendMessage(role, text) {
+        const isUser = role === 'user';
+        const row = document.createElement('div');
+        row.className = `msg-animate flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`;
+
+        if (isUser) {
+          row.innerHTML = `<div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm gradient-cta text-slate-950 font-medium leading-relaxed whitespace-pre-line">${escapeHtml(text)}</div>`;
+        } else {
+          row.innerHTML = `
+            <div class="w-7 h-7 rounded-xl bg-slateDeep border border-cyan-400/30 flex items-center justify-center shrink-0">${getKairoSvg('w-6 h-6', false)}</div>
+            <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slateDeep border border-slate-700/80 text-slate-100 leading-relaxed whitespace-pre-line">${escapeHtml(text)}</div>
+          `;
+        }
+
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function showTyping() {
+        const row = document.createElement('div');
+        row.id = 'kairoTypingRow';
+        row.className = 'flex items-end gap-2 justify-start';
+        row.innerHTML = `
+          <div class="w-7 h-7 rounded-xl bg-slateDeep border border-cyan-400/40 flex items-center justify-center shrink-0">${getKairoSvg('w-6 h-6', true)}</div>
+          <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slateDeep border border-slate-700/80 text-xs text-cyan-300">Kairo is thinking...</div>
+        `;
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function removeTyping() {
+        const el = document.getElementById('kairoTypingRow');
+        if (el) el.remove();
+      }
+
+      function generateKairoReply(userText) {
+        const t = userText.toLowerCase();
+
+        // Guided 5-field meeting booking intake
+        if (bookingStep === 1) {
+          bookingDraft.name = userText;
+          bookingStep = 2;
+          return `Nice to meet you, ${userText}! 😊\n(2/5) Apna Email ya WhatsApp number share karo:`;
+        }
+        if (bookingStep === 2) {
+          bookingDraft.contact = userText;
+          bookingStep = 3;
+          return `Got it! (3/5) Kaunsi service chahiye? (e.g., Research, Scripts, Data Cleaning, Coding Help, Automation, ya Custom)`;
+        }
+        if (bookingStep === 3) {
+          bookingDraft.service = userText;
+          bookingStep = 4;
+          return `Great choice! (4/5) Project ke baare mein short mein batao (kya banana/fix karna hai):`;
+        }
+        if (bookingStep === 4) {
+          bookingDraft.details = userText;
+          bookingStep = 5;
+          return `Almost done! (5/5) Preferred time aur budget kya hai? (e.g., Tomorrow 6 PM IST · $25)`;
+        }
+        if (bookingStep === 5) {
+          bookingDraft.timeBudget = userText;
+          addMeeting(bookingDraft);
+          const doneName = bookingDraft.name;
+          bookingStep = 0;
+          bookingDraft = {};
+          showToast('Meeting request saved in Owner Panel!');
+          return `✅ Done, ${doneName}! Tumhari meeting request Owner Panel mein **Pending** status ke saath save ho gayi hai. Ujjwal jald hi check karke confirm karega.`;
+        }
+
+        // Start booking intent
+        if (/book|meeting|schedule|call|slot|milna|appointment/.test(t)) {
+          bookingStep = 1;
+          bookingDraft = {};
+          return `Bilkul! Main tumhari meeting request abhi set kar deta hoon. Bas 5 simple details do:\n\n(1/5) Tumhara **Naam** kya hai?`;
+        }
+
+        // Rates & Pricing intent
+        if (/rate|price|pricing|cost|budget|charge|paise|kitna|dollar|\$/.test(t)) {
+          return `Ujjwal ke normal starter-to-mid freelance rates hain ($10–$60):\n• Research & Summaries: $10–$25\n• Content / Scripts / Copy: $15–$40\n• Data Cleaning / CSV: $10–$30\n• Coding Help (HTML/CSS/JS): $15–$50\n• Automation Logic: $20–$60\n• Visual Prompts: $10–$25\n\nQuick scope check **FREE** hai! Meeting book karni hai toh bolo "Book meeting".`;
+        }
+
+        // Free Scope Check intent
+        if (/free|scope|demo|sample|check/.test(t)) {
+          return `Haan! Quick scope check aur feasibility advice bilkul **FREE** hai. Full execution aur deliverables ke liye task ke hisaab se $10–$60 charge hota hai. Apna kaam share karo ya "Book meeting" likho.`;
+        }
+
+        // Services / Android workflow intent
+        if (/service|work|kaam|kya kar|android|phone/.test(t)) {
+          return `Ujjwal apne Android phone se AI ke saath yeh 6 reliable kaam deliver karta hai:\n1. Research, Summaries & Notes\n2. Content, Script & Copy Writing\n3. Data Cleaning, Formatting & CSV\n4. Coding Help (HTML/CSS/JS)\n5. Automation Logic & Workflow Plans\n6. Visual Prompts & Concepts\n\nKisi bhi custom phone-friendly task ke liye pooch sakte ho!`;
+        }
+
+        // Greetings
+        if (/^(hi|hello|hey|namaste|hlo|yo|bhai|bro)\b/.test(t)) {
+          return `Hey! 👋 Main **Kairo AI** hoon, Ujjwal Negi ka assistant. English, Hindi ya Hinglish mein kuch bhi poocho—services, rates ($10–$60), ya meeting book karne ke liye "Book meeting" bolo!`;
+        }
+
+        return `Samajh gaya! Ujjwal Haridwar se phone-friendly AI & digital services deliver karta hai ($10–$60). Agar tum is task par kaam karwana chahte ho toh **"Book meeting"** likho—main 5 quick details lekar request send kar dunga.`;
+      }
+
+      function handleUserMessage(raw) {
+        const text = (raw || '').trim();
+        if (!text) return;
+        chatInput.value = '';
+        appendMessage('user', text);
+        showTyping();
+        setTimeout(() => {
+          removeTyping();
+          appendMessage('bot', generateKairoReply(text));
+        }, 520);
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleUserMessage(chatInput.value);
+      });
+
+      document.getElementById('clearChatBtn').addEventListener('click', () => {
+        bookingStep = 0;
+        bookingDraft = {};
+        chatMessages.innerHTML = '';
+        appendMessage('bot', `Chat cleared! 👋 Main **Kairo AI** hoon. Services, rates ($10–$60), ya meeting booking ke liye batao.`);
+      });
+
+      // Initial Welcome Message + Render Owner Queue Badge
+      appendMessage('bot', `Hey! 👋 I'm **Kairo AI** for Ujjwal Negi (Haridwar). Ask me about phone-friendly services, rates ($10–$60), free scope checks—or type **"Book meeting"** to schedule!`);
+      renderOwnerMeetings();
+    });
+  </script>
+</body>
+</html>
